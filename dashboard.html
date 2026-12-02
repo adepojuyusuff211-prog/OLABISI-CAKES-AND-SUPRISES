@@ -3,488 +3,329 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Olabisi Cakes & Surprise | Admin Dashboard</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olabisi Cakes & Surprise Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
 <style>
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #fff5f9;
-    color: #49313b;
-}
-
-header {
-    background: #d85b91;
-    color: white;
-    padding: 22px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-header h2 {
-    margin: 0;
-}
-
-button {
-    border: 0;
-    border-radius: 8px;
-    padding: 11px 16px;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-.logout {
-    background: white;
-    color: #d85b91;
-}
-
-main {
-    max-width: 1100px;
-    margin: 25px auto;
-    padding: 15px;
-}
-
-.panel {
-    background: white;
-    padding: 22px;
-    border-radius: 15px;
-    margin-bottom: 22px;
-    box-shadow: 0 4px 18px #0000000d;
-}
-
-h2, h3 {
-    color: #b7477b;
-}
-
-input, textarea, select {
-    width: 100%;
-    padding: 12px;
-    margin: 7px 0 15px;
-    border: 1px solid #e6c7d5;
-    border-radius: 8px;
-    font-size: 15px;
-}
-
-textarea {
-    min-height: 80px;
-}
-
-label {
-    font-weight: bold;
-}
-
-.primary {
-    background: #d85b91;
-    color: white;
-}
-
-.secondary {
-    background: #f4dce7;
-    color: #74334f;
-}
-
-.danger {
-    background: #b83245;
-    color: white;
-}
-
-.product {
-    border: 1px solid #f0d8e3;
-    border-radius: 12px;
-    padding: 15px;
-    margin: 12px 0;
-    display: flex;
-    gap: 15px;
-    align-items: center;
-    flex-wrap: wrap;
-}
-
-.product img {
-    width: 90px;
-    height: 90px;
-    object-fit: cover;
-    border-radius: 10px;
-    background: #f8eaf0;
-}
-
-.product-info {
-    flex: 1;
-    min-width: 180px;
-}
-
-.product-actions {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-}
-
-#message {
-    padding: 10px;
-    border-radius: 8px;
-    margin: 10px 0;
-}
-
-.hidden {
-    display: none;
-}
-
-.status {
-    color: #777;
-    font-size: 14px;
-}
-
-@media (max-width: 600px) {
-    header {
-        padding: 16px;
-    }
-
-    .product {
-        align-items: flex-start;
-    }
-}
+*{box-sizing:border-box}
+body{margin:0;padding:14px;background:#fff5fa;color:#493640;font-family:Arial,sans-serif}
+header,.panel{max-width:850px;margin:15px auto;padding:22px;background:white;border-radius:20px;box-shadow:0 5px 20px #0000000b}
+h1,h2{color:#bd5687}
+label{display:block;font-weight:bold;margin:17px 0 8px}
+input,textarea{width:100%;padding:14px;border:1px solid #e4bfd1;border-radius:11px;font-size:16px}
+textarea{min-height:90px}
+button{border:0;border-radius:11px;padding:13px 18px;background:#c85e91;color:white;font-weight:bold;margin:6px 3px;cursor:pointer}
+.secondary{background:#795c70}
+.danger{background:#b83f55}
+#preview{display:none;width:180px;height:180px;object-fit:cover;border-radius:14px;margin-top:12px}
+.product{border:1px solid #f0dce6;border-radius:14px;padding:14px;margin:14px 0;overflow:hidden}
+.product img{width:100px;height:100px;object-fit:cover;border-radius:10px;float:left;margin-right:14px}
+.product:after{content:"";display:block;clear:both}
+.check{display:flex;align-items:center;gap:10px;margin:18px 0}
+.check input{width:22px}
+.check label{margin:0}
+#message{padding:12px;background:#fff0f6;border-radius:10px;white-space:pre-wrap}
+.small{font-size:13px;color:#806b77}
+@media(max-width:500px){body{padding:7px}.panel,header{padding:17px}}
 </style>
 </head>
-
 <body>
 
 <header>
-    <div>
-        <h2>Olabisi Cakes & Surprise</h2>
-        <small>Product Management Dashboard</small>
-    </div>
-    <button class="logout" id="logout-button">Log Out</button>
+<h1>Olabisi Cakes & Surprise</h1>
+<p>Product Management Dashboard</p>
+<p id="welcome">Checking account...</p>
+<button class="secondary" id="logout">Log Out</button>
 </header>
 
-<main>
+<section class="panel">
+<h2 id="formTitle">Add a New Product</h2>
 
-    <div class="panel">
-        <h2>Welcome to your dashboard ❤️</h2>
-        <p id="admin-role" class="status">Checking account...</p>
-        <p>Manage your bakery products, prices and visibility here.</p>
-        <div id="message"></div>
-    </div>
+<form id="productForm">
+<input type="hidden" id="productId">
 
-    <section class="panel">
-        <h3 id="form-heading">Add a New Product</h3>
+<label for="name">Product Name</label>
+<input id="name" required placeholder="Example: Naked Cake">
 
-        <form id="product-form">
+<label for="category">Category</label>
+<input id="category" required placeholder="Example: Cakes">
 
-            <label>Product Name</label>
-            <input id="product-name" required
-                   placeholder="Example: Birthday Cake">
+<label for="flavor">Flavor</label>
+<input id="flavor" list="flavors" placeholder="Example: Vanilla">
+<datalist id="flavors">
+<option value="Vanilla">
+<option value="Chocolate">
+<option value="Red Velvet">
+<option value="Strawberry">
+<option value="Buttercream">
+<option value="Fruit">
+<option value="Mixed Flavors">
+</datalist>
+<p class="small">Choose a suggested flavor or type a different one.</p>
 
-            <label>Category</label>
-            <input id="product-category"
-                   placeholder="Example: Birthday Cakes">
+<label for="description">Description</label>
+<textarea id="description" placeholder="Describe the product"></textarea>
 
-            <label>Description</label>
-            <textarea id="product-description"
-                      placeholder="Describe the product"></textarea>
+<label for="price">Price (₦)</label>
+<input id="price" type="number" min="0" step="0.01" required>
 
-            <label>Price (₦)</label>
-            <input id="product-price" type="number"
-                   min="0" step="0.01" required>
+<label for="photo">Choose Product Photo</label>
+<input id="photo" type="file" accept="image/*">
+<p class="small">Choose a picture directly from your phone gallery. Leave empty when editing to keep the existing picture.</p>
+<img id="preview" alt="Selected product photo">
 
-            <label>Product Image Path or URL</label>
-            <input id="product-image"
-                   placeholder="Example: images/white-gold-birthday-cake.jpg">
+<div class="check">
+<input type="checkbox" id="active" checked>
+<label for="active">Show this product on the website</label>
+</div>
 
-            <label>
-                <input id="product-active" type="checkbox"
-                       checked style="width:auto">
-                Show this product on the website
-            </label>
+<button id="saveButton" type="submit">Save Product</button>
+<button id="cancel" type="button" class="secondary" hidden>Cancel Edit</button>
+</form>
 
-            <br><br>
+<p id="message" aria-live="polite">Loading dashboard...</p>
+</section>
 
-            <button class="primary" type="submit" id="save-button">
-                Save Product
-            </button>
-
-            <button class="secondary hidden" type="button"
-                    id="cancel-button">
-                Cancel Editing
-            </button>
-
-        </form>
-    </section>
-
-    <section class="panel">
-        <h3>Existing Products</h3>
-        <p class="status">
-            Select Edit to change a product's details or price.
-        </p>
-        <div id="product-list">Loading products...</div>
-    </section>
-
-</main>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase.js"></script>
+<section class="panel">
+<h2>Existing Products</h2>
+<div id="productsList">Loading products...</div>
+</section>
 
 <script>
-let currentRole = "";
-let editingId = null;
+const db = window.supabaseClient;
+let currentUser = null;
+let currentRole = null;
+let currentImageUrl = "";
 
-const messageBox = document.getElementById("message");
-const productForm = document.getElementById("product-form");
+const $ = id => document.getElementById(id);
+const message = text => $("message").textContent = text;
 
-function showMessage(message, error = false) {
-    messageBox.textContent = message;
-    messageBox.style.background = error ? "#ffe1e1" : "#e4f8e9";
-    messageBox.style.color = error ? "#a00000" : "#17652c";
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  })[c]);
 }
 
-function formatPrice(price) {
-    return "₦" + Number(price || 0).toLocaleString("en-NG");
+async function startDashboard() {
+  if (!db) {
+    message("Supabase connection not found. Please check supabase.js.");
+    return;
+  }
+
+  const {data: sessionData, error: sessionError} = await db.auth.getSession();
+
+  if (sessionError || !sessionData.session) {
+    location.href = "admin.html";
+    return;
+  }
+
+  currentUser = sessionData.session.user;
+
+  const {data: admin, error} = await db
+    .from("admin_users")
+    .select("role")
+    .eq("user_id", currentUser.id)
+    .maybeSingle();
+
+  if (error || !admin) {
+    message("Your account does not have dashboard access. Please contact the owner.");
+    return;
+  }
+
+  currentRole = admin.role;
+  $("welcome").textContent = "Logged in as " + currentRole;
+  await loadProducts();
 }
 
-async function checkAdmin() {
-    const { data: sessionData, error: sessionError } =
-        await supabaseClient.auth.getSession();
+$("photo").addEventListener("change", () => {
+  const file = $("photo").files[0];
+  if (!file) return;
+  $("preview").src = URL.createObjectURL(file);
+  $("preview").style.display = "block";
+});
 
-    if (sessionError || !sessionData.session) {
-        window.location.href = "admin.html";
-        return;
+async function uploadImage(file) {
+  if (!file) return currentImageUrl;
+
+  if (!file.type.startsWith("image/")) {
+    throw new Error("Please select an image.");
+  }
+
+  if (file.size > 50 * 1024 * 1024) {
+    throw new Error("Image must be smaller than 50 MB.");
+  }
+
+  const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
+  const safeExt = /^[a-z0-9]+$/.test(ext) ? ext : "jpg";
+  const path = currentUser.id + "/" + Date.now() + "-" +
+    Math.random().toString(36).slice(2) + "." + safeExt;
+
+  const {error} = await db.storage
+    .from("product-images")
+    .upload(path, file, {cacheControl:"3600", upsert:false});
+
+  if (error) throw error;
+
+  const {data} = db.storage.from("product-images").getPublicUrl(path);
+  return data.publicUrl;
+}
+
+$("productForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  $("saveButton").disabled = true;
+
+  try {
+    message("Saving product and uploading photo...");
+
+    const imageUrl = await uploadImage($("photo").files[0]);
+
+    const product = {
+      name: $("name").value.trim(),
+      category: $("category").value.trim(),
+      flavor: $("flavor").value.trim(),
+      description: $("description").value.trim(),
+      price: Number($("price").value),
+      image_url: imageUrl,
+      active: $("active").checked
+    };
+
+    if (!product.name || !product.category || !Number.isFinite(product.price) || product.price < 0) {
+      throw new Error("Please check the product name, category and price.");
     }
 
-    const user = sessionData.session.user;
+    const id = $("productId").value;
+    let result;
 
-    const { data: admin, error } = await supabaseClient
-        .from("admin_users")
-        .select("role")
-        .eq("user_id", user.id)
-        .maybeSingle();
-
-    if (error || !admin) {
-        await supabaseClient.auth.signOut();
-        window.location.href = "admin.html";
-        return;
+    if (id) {
+      result = await db.from("products").update(product).eq("id", id);
+    } else {
+      result = await db.from("products").insert(product);
     }
 
-    currentRole = admin.role;
+    if (result.error) throw result.error;
 
-    document.getElementById("admin-role").textContent =
-        "Signed in as: " + currentRole;
+    message(id ? "Product updated successfully!" : "New product added successfully!");
+    resetForm();
+    await loadProducts();
 
-    loadProducts();
-}
+  } catch (error) {
+    message("Could not save product: " + error.message);
+  } finally {
+    $("saveButton").disabled = false;
+  }
+});
 
 async function loadProducts() {
-    const list = document.getElementById("product-list");
-    list.textContent = "Loading products...";
+  const list = $("productsList");
+  list.textContent = "Loading products...";
 
-    const { data, error } = await supabaseClient
-        .from("products")
-        .select("*")
-        .order("id", { ascending: false });
+  const {data, error} = await db
+    .from("products")
+    .select("*")
+    .order("id", {ascending:false});
 
-    if (error) {
-        list.textContent = "Could not load products: " + error.message;
-        return;
+  if (error) {
+    list.textContent = "Could not load products: " + error.message;
+    return;
+  }
+
+  if (!data || !data.length) {
+    list.textContent = "No products have been added yet. Add your first product above.";
+    return;
+  }
+
+  list.innerHTML = "";
+
+  data.forEach(product => {
+    const item = document.createElement("div");
+    item.className = "product";
+
+    item.innerHTML = `
+      ${product.image_url ? `<img src="${escapeHTML(product.image_url)}" alt="${escapeHTML(product.name)}">` : ""}
+      <strong>${escapeHTML(product.name)}</strong>
+      <p>${escapeHTML(product.category)}</p>
+      <p>Flavor: ${escapeHTML(product.flavor || "Not specified")}</p>
+      <p>₦${Number(product.price).toLocaleString()}</p>
+      <p>${product.active ? "Visible on website" : "Hidden from website"}</p>
+      <button type="button" class="edit">Edit</button>
+      ${currentRole === "owner" ? '<button type="button" class="danger delete">Delete</button>' : ""}
+    `;
+
+    item.querySelector(".edit").addEventListener("click", () => editProduct(product));
+
+    const deleteButton = item.querySelector(".delete");
+    if (deleteButton) {
+      deleteButton.addEventListener("click", () => deleteProduct(product.id));
     }
 
-    list.innerHTML = "";
-
-    if (!data || data.length === 0) {
-        list.textContent =
-            "No products have been added to the database yet.";
-        return;
-    }
-
-    data.forEach(product => {
-        const card = document.createElement("div");
-        card.className = "product";
-
-        const image = document.createElement("img");
-        image.src = product.image_url || "";
-        image.alt = product.name || "Product";
-        image.onerror = () => image.style.display = "none";
-
-        const info = document.createElement("div");
-        info.className = "product-info";
-
-        const name = document.createElement("strong");
-        name.textContent = product.name;
-
-        const category = document.createElement("p");
-        category.textContent = product.category || "Uncategorised";
-
-        const price = document.createElement("p");
-        price.textContent = formatPrice(product.price);
-
-        const visibility = document.createElement("p");
-        visibility.textContent = product.active
-            ? "Visible on website"
-            : "Hidden from website";
-
-        info.append(name, category, price, visibility);
-
-        const actions = document.createElement("div");
-        actions.className = "product-actions";
-
-        const editButton = document.createElement("button");
-        editButton.className = "secondary";
-        editButton.textContent = "Edit";
-        editButton.onclick = () => editProduct(product);
-
-        actions.appendChild(editButton);
-
-        if (currentRole === "owner") {
-            const deleteButton = document.createElement("button");
-            deleteButton.className = "danger";
-            deleteButton.textContent = "Delete";
-            deleteButton.onclick = () => deleteProduct(product);
-            actions.appendChild(deleteButton);
-        }
-
-        card.append(image, info, actions);
-        list.appendChild(card);
-    });
+    list.appendChild(item);
+  });
 }
 
 function editProduct(product) {
-    editingId = product.id;
+  $("productId").value = product.id;
+  $("name").value = product.name || "";
+  $("category").value = product.category || "";
+  $("flavor").value = product.flavor || "";
+  $("description").value = product.description || "";
+  $("price").value = product.price ?? "";
+  $("active").checked = !!product.active;
 
-    document.getElementById("product-name").value =
-        product.name || "";
+  currentImageUrl = product.image_url || "";
+  $("photo").value = "";
 
-    document.getElementById("product-category").value =
-        product.category || "";
+  if (currentImageUrl) {
+    $("preview").src = currentImageUrl;
+    $("preview").style.display = "block";
+  } else {
+    $("preview").style.display = "none";
+  }
 
-    document.getElementById("product-description").value =
-        product.description || "";
-
-    document.getElementById("product-price").value =
-        product.price || 0;
-
-    document.getElementById("product-image").value =
-        product.image_url || "";
-
-    document.getElementById("product-active").checked =
-        product.active;
-
-    document.getElementById("form-heading").textContent =
-        "Edit Existing Product";
-
-    document.getElementById("save-button").textContent =
-        "Update Product";
-
-    document.getElementById("cancel-button").classList.remove("hidden");
-
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  $("formTitle").textContent = "Edit Product";
+  $("saveButton").textContent = "Update Product";
+  $("cancel").hidden = false;
+  window.scrollTo({top:0, behavior:"smooth"});
 }
 
 function resetForm() {
-    editingId = null;
-    productForm.reset();
-
-    document.getElementById("product-active").checked = true;
-    document.getElementById("form-heading").textContent =
-        "Add a New Product";
-
-    document.getElementById("save-button").textContent =
-        "Save Product";
-
-    document.getElementById("cancel-button").classList.add("hidden");
+  $("productForm").reset();
+  $("productId").value = "";
+  $("formTitle").textContent = "Add a New Product";
+  $("saveButton").textContent = "Save Product";
+  $("cancel").hidden = true;
+  $("preview").style.display = "none";
+  $("photo").value = "";
+  currentImageUrl = "";
 }
 
-document.getElementById("cancel-button").onclick = resetForm;
+$("cancel").addEventListener("click", resetForm);
 
-productForm.addEventListener("submit", async function(event) {
-    event.preventDefault();
+async function deleteProduct(id) {
+  if (currentRole !== "owner") {
+    message("Only the owner can delete products.");
+    return;
+  }
 
-    const product = {
-        name: document.getElementById("product-name").value.trim(),
-        category: document.getElementById("product-category").value.trim(),
-        description: document.getElementById("product-description").value.trim(),
-        price: Number(document.getElementById("product-price").value),
-        image_url: document.getElementById("product-image").value.trim(),
-        active: document.getElementById("product-active").checked,
-        updated_at: new Date().toISOString()
-    };
+  if (!confirm("Are you sure you want to delete this product?")) return;
 
-    if (!product.name || !Number.isFinite(product.price) ||
-        product.price < 0) {
-        showMessage("Please enter a valid product name and price.", true);
-        return;
-    }
+  const {error} = await db.from("products").delete().eq("id", id);
 
-    const saveButton = document.getElementById("save-button");
-    saveButton.disabled = true;
-    saveButton.textContent = "Saving...";
+  if (error) {
+    message("Could not delete product: " + error.message);
+    return;
+  }
 
-    let result;
+  message("Product deleted.");
+  await loadProducts();
+}
 
-    if (editingId !== null) {
-        result = await supabaseClient
-            .from("products")
-            .update(product)
-            .eq("id", editingId);
-    } else {
-        result = await supabaseClient
-            .from("products")
-            .insert(product);
-    }
-
-    saveButton.disabled = false;
-    saveButton.textContent =
-        editingId !== null ? "Update Product" : "Save Product";
-
-    if (result.error) {
-        showMessage(result.error.message, true);
-        return;
-    }
-
-    showMessage(editingId !== null
-        ? "Product updated successfully!"
-        : "Product added successfully!");
-
-    resetForm();
-    loadProducts();
+$("logout").addEventListener("click", async () => {
+  await db.auth.signOut();
+  location.href = "admin.html";
 });
 
-async function deleteProduct(product) {
-    if (currentRole !== "owner") {
-        showMessage("Only the owner can delete products.", true);
-        return;
-    }
-
-    const confirmed = confirm(
-        "Are you sure you want to delete " + product.name + "?"
-    );
-
-    if (!confirmed) return;
-
-    const { error } = await supabaseClient
-        .from("products")
-        .delete()
-        .eq("id", product.id);
-
-    if (error) {
-        showMessage(error.message, true);
-        return;
-    }
-
-    showMessage("Product deleted successfully.");
-    loadProducts();
-}
-
-document.getElementById("logout-button").onclick = async function() {
-    await supabaseClient.auth.signOut();
-    window.location.href = "admin.html";
-};
-
-checkAdmin();
+startDashboard();
 </script>
-
 </body>
 </html>
