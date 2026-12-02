@@ -1,0 +1,377 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#c75d96">
+    <meta name="description" content="Beautiful cakes, pastries, small chops and surprise packages from Olabisi Cakes & Surprise, Ibadan.">
+
+    <title>Olabisi Cakes & Surprise | Cakes, Gifts & More</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="images/app-icon-192.png">
+    <link rel="apple-touch-icon" href="images/app-icon-192.png">
+</head>
+
+<body>
+
+    <div class="announcement">
+        Welcome to Olabisi Cakes & Surprise ❤️ Beautiful treats, unforgettable moments!
+    </div>
+
+    <header>
+        <nav>
+            <a href="#home" class="logo">Olabisi Cakes & Surprise</a>
+
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#categories">Categories</a>
+                <a href="#treats">Our Products</a>
+                <a href="#contact">Contact</a>
+                <a href="#checkout">Order</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <p class="hero-tag">CAKES • GIFTS • SURPRISES</p>
+                <h1>Making Every Celebration Sweeter ❤️</h1>
+                <p>
+                    Beautifully made cakes, delicious treats and thoughtful
+                    surprise packages for your special moments.
+                </p>
+                <a href="#treats" class="hero-button">Explore Our Products</a>
+            </div>
+
+            <div class="hero-image">
+                <img src="images/white-gold-birthday-cake.jpg"
+                     alt="Beautiful Olabisi celebration cake">
+            </div>
+        </section>
+
+        <!-- CATEGORIES -->
+        <section class="categories" id="categories">
+            <h2>Explore Our Collections</h2>
+            <p>Find something special for every occasion.</p>
+
+            <div class="category-grid">
+                <a class="category" href="#birthday">🎂 Birthday Cakes</a>
+                <a class="category" href="#wedding">💍 Wedding Cakes</a>
+                <a class="category" href="#custom">✨ Custom Cakes</a>
+                <a class="category" href="#snacks">🍪 Snacks & Small Chops</a>
+                <a class="category" href="#surprises">🎁 Surprise Packages</a>
+            </div>
+        </section>
+
+        <!-- PRODUCT GALLERY -->
+        <section class="products" id="treats">
+            <h2>Our Beautiful Creations</h2>
+            <p>Browse our work and choose something you love.</p>
+
+            <div class="product-grid">
+
+                <!-- BIRTHDAY CAKES -->
+                <article class="product-card" id="birthday">
+                    <img src="images/white-gold-birthday-cake.jpg"
+                         alt="White and gold birthday cake">
+                    <div class="product-info">
+                        <h3>White & Gold Birthday Cake</h3>
+                        <p>Elegant cake for your special celebration.</p>
+                        <strong>Price depends on size and layers</strong>
+                        <button onclick="addToCart('White & Gold Birthday Cake', 0)">Order This Cake</button>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <img src="images/white-pink-bow-birthday-cake.jpg"
+                         alt="White birthday cake with pink bow">
+                    <div class="product-info">
+                        <h3>Pink Bow Birthday Cake</h3>
+                        <p>A beautiful and classy birthday design.</p>
+                        <strong>Price depends on size and layers</strong>
+                        <button onclick="addToCart('Pink Bow Birthday Cake', 0)">Order This Cake</button>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <img src="images/white-heart-birthday-cake.jpg"
+                         alt="White heart-shaped birthday cake">
+                    <div class="product-info">
+                        <h3>Heart-Shaped Cake</h3>
+                        <p>A sweet cake for someone special.</p>
+                        <strong>Price depends on size and layers</strong>
+                        <button onclick="addToCart('Heart-Shaped Cake', 0)">Order This Cake</button>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <img src="images/pink-half-birthday-cake.jpg"
+                         alt="Pink half birthday cake">
+                    <div class="product-info">
+                        <h3>Pink Half Birthday Cake</h3>
+                        <p>Perfect for little celebrations and milestones.</p>
+                        <strong>Price depends on design</strong>
+                        <button onclick="addToCart('Pink Half Birthday Cake', 0)">Order This Cake</button>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <img src="images/blue-half-birthday-cake.jpg"
+                         alt="Blue half birthday cake">
+                    <div class="product-info">
+                        <h3>Blue Half Birthday Cake</h3>
+                        <p>A lovely themed celebration cake.</p>
+                        <strong>Price depends on design</strong>
+                        <button onclick="addToCart('Blue Half Birthday Cake', 0)">Order This Cake</button>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <img src="images/pink-my-queen-cake.jpg"
+                         alt="Pink My Queen celebration cake">
+                    <div class="product-info">
+                        <h3>My Queen Cake</h3>
+                        <p>A beautiful cake for someone special.</p>
+                        <strong>Price depends on size and design</strong>
+                        <button onclick="addToCart('My Queen Cake', 0)">Order This Cake</button>
+                    </div>
+                </article>
+
+                <!-- WEDDING CAKES -->
+                <article class="product-card" id="wedding">
+                    <img src="images/white-gold-wedding-cake.jpg"
+                         alt="White and gold wedding cake">
+                    <div class="product-info">
+                        <h3>Wedding Cake</h3>
+                        <p>Elegant cakes for your unforgettable day.</p>
+                        <strong>Starting from ₦70,000</strong>
+                        <button onclick="addToCart('Wedding Cake', 0)">Order This Cake</button>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <img src="images/black-anniversary-cake.jpg"
+                         alt="Anniversary cake">
+                    <div class="product-info">
+                        <h3>Anniversary Cake</h3>
+                        <p>Celebrate love with a special cake.</p>
+                        <strong>Price depends on size and design</strong>
+                        <button onclick="addToCart('Anniversary Cake', 0)">Order This Cake</button>
+                    </div>
+                </article>
+
+                <!-- CUSTOM CAKES -->
+                <article class="product-card" id="custom">
+                    <img src="images/heart-celebration-cake.jpg"
+                         alt="Custom celebration cake">
+                    <div class="product-info">
+                        <h3>Custom Celebration Cake</h3>
+                        <p>Tell us your idea and let us create it.</p>
+                        <strong>Price depends on your design</strong>
+                        <button onclick="addToCart('Custom Celebration Cake', 0)">Order This Cake</button>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <img src="images/nysc-themed-celebration-cake.jpg"
+                         alt="NYSC themed custom cake">
+                    <div class="product-info">
+                        <h3>NYSC Themed Cake</h3>
+                        <p>Personalized cakes for special achievements.</p>
+                        <strong>Price depends on design</strong>
+                        <button onclick="addToCart('NYSC Themed Cake', 0)">Order This Cake</button>
+                    </div>
+                </article>
+
+                <!-- SNACKS AND TREATS -->
+                <article class="product-card" id="snacks">
+                    <img src="images/branded-chin-chin.jpg"
+                         alt="Packaged chin chin">
+                    <div class="product-info">
+                        <h3>Chin Chin</h3>
+                        <p>Crunchy, golden and delicious.</p>
+                        <strong>Starting from ₦3,500</strong>
+                        <button onclick="addToCart('Chin Chin', 0)">Add to Cart</button>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <img src="images/cake-loaf.jpg" alt="Cake loaf">
+                    <div class="product-info">
+                        <h3>Cake Loaf</h3>
+                        <p>A delicious everyday treat.</p>
+                        <strong>₦4,000</strong>
+                        <button onclick="addToCart('Cake Loaf', 4000)">Add to Cart</button>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <img src="images/cake-parfait.jpg" alt="Cake parfait">
+                    <div class="product-info">
+                        <h3>Cake Parfait</h3>
+                        <p>A delightful layered dessert.</p>
+                        <strong>Starting from ₦3,500</strong>
+                        <button onclick="addToCart('Cake Parfait', 0)">Add to Cart</button>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <img src="images/small-chops-snack-box.jpg"
+                         alt="Small chops and assorted snacks">
+                    <div class="product-info">
+                        <h3>Small Chops & Snack Box</h3>
+                        <p>A delicious selection for your gatherings.</p>
+                        <strong>Price on request</strong>
+                        <button onclick="addToCart('Small Chops & Snack Box', 0)">Order Now</button>
+                    </div>
+                </article>
+
+                <!-- SURPRISE PACKAGES -->
+                <article class="product-card" id="surprises">
+                    <img src="images/money-cake-surprise.jpg"
+                         alt="Money cake surprise">
+                    <div class="product-info">
+                        <h3>Money Cake Surprise</h3>
+                        <p>A memorable surprise for someone special.</p>
+                        <strong>Price depends on budget</strong>
+                        <button onclick="addToCart('Money Cake Surprise', 0)">Order Now</button>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <img src="images/pink-naira-money-bouquet.jpg"
+                         alt="Pink naira money bouquet">
+                    <div class="product-info">
+                        <h3>Money Bouquet</h3>
+                        <p>A beautiful cash bouquet for special occasions.</p>
+                        <strong>Price depends on budget</strong>
+                        <button onclick="addToCart('Money Bouquet', 0)">Order Now</button>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <img src="images/rose-bouquet-surprise.jpg"
+                         alt="Rose bouquet surprise">
+                    <div class="product-info">
+                        <h3>Rose Bouquet</h3>
+                        <p>Beautiful flowers to make someone's day.</p>
+                        <strong>Price on request</strong>
+                        <button onclick="addToCart('Rose Bouquet', 0)">Order Now</button>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <img src="images/birthday-gift-hamper-money-bouquet.jpg"
+                         alt="Birthday gift hamper with money bouquet">
+                    <div class="product-info">
+                        <h3>Birthday Gift Hamper</h3>
+                        <p>A thoughtful gift for a memorable birthday.</p>
+                        <strong>Price depends on budget</strong>
+                        <button onclick="addToCart('Birthday Gift Hamper', 0)">Order Now</button>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <img src="images/personalized-surprise-hamper.jpg"
+                         alt="Personalized surprise hamper">
+                    <div class="product-info">
+                        <h3>Personalized Surprise Hamper</h3>
+                        <p>Customized gift boxes made with love.</p>
+                        <strong>Price depends on budget</strong>
+                        <button onclick="addToCart('Personalized Surprise Hamper', 0)">Order Now</button>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ORDER INFORMATION -->
+        <section class="cart-section" id="cart">
+            <h2>Your Shopping Cart 🛒</h2>
+            <p>Items selected: <span id="cart-count">0</span></p>
+            <div id="cart-items">
+                <p>Your cart is currently empty.</p>
+            </div>
+            <h3>Total: <span id="cart-total">₦0</span></h3>
+            <button onclick="showCheckout()">Proceed to Order</button>
+        </section>
+
+        <!-- CHECKOUT -->
+        <section class="checkout-section" id="checkout">
+            <h2>Complete Your Order ❤️</h2>
+            <p>Fill in your details and send your order directly to WhatsApp.</p>
+
+            <form id="checkout-form">
+
+                <label for="customer-name">Your Name</label>
+                <input type="text" id="customer-name" required placeholder="Enter your name">
+
+                <label for="customer-phone">Phone Number</label>
+                <input type="tel" id="customer-phone" required placeholder="Enter your phone number">
+
+                <label for="order-method">Delivery or Pickup</label>
+                <select id="order-method" required>
+                    <option value="">Choose an option</option>
+                    <option value="Delivery">Delivery</option>
+                    <option value="Pickup">Pickup</option>
+                </select>
+
+                <label for="customer-address">Delivery Address (if delivery)</label>
+                <textarea id="customer-address" placeholder="Enter your delivery address"></textarea>
+
+                <label for="customer-size">Cake Size (if ordering a cake)</label>
+                <select id="customer-size">
+                    <option value="">Select cake size if applicable</option>
+                    <option value="6 inches">6 inches</option>
+                    <option value="7 inches">7 inches</option>
+                    <option value="8 inches">8 inches</option>
+                    <option value="10 inches">10 inches</option>
+                    <option value="Not applicable">Not applicable</option>
+                </select>
+
+                <label for="customer-flavour">Cake Flavour</label>
+                <select id="customer-flavour">
+                    <option value="">Choose flavour if applicable</option>
+                    <option value="Vanilla">Vanilla</option>
+                    <option value="Chocolate">Chocolate</option>
+                    <option value="Red Velvet">Red Velvet</option>
+                    <option value="Not applicable">Not applicable</option>
+                </select>
+
+                <label for="customer-budget">Your Budget (for custom orders or surprises)</label>
+                <input type="text" id="customer-budget" placeholder="Enter your budget">
+
+                <label for="customer-notes">Additional Details</label>
+                <textarea id="customer-notes" placeholder="Tell us about your design, layers, event date or special requests"></textarea>
+
+                <button type="submit">Send Order on WhatsApp</button>
+
+            </form>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <h2>Olabisi Cakes & Surprise ❤️</h2>
+        <p>Cakes • Gifts • Surprise</p>
+        <p>Akingbile, Oluana, Moniya, Ibadan, Oyo State, Nigeria.</p>
+        <p>Phone: 09078560692</p>
+        <p>WhatsApp: 09078560692</p>
+        <p>TikTok: @olabisicakesandsurprise</p>
+        <p>Instagram: olabisi’cakesandsurprise</p>
+        <p>Pickup available. Delivery charges depend on location.</p>
+        <p>© 2026 Olabisi Cakes & Surprise. All rights reserved.</p>
+    </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
