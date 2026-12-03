@@ -248,3 +248,48 @@ if ("serviceWorker" in navigator) {
             .catch(error => console.error("Service worker error:", error));
     });
 }
+
+// LOAD PRODUCTS FROM SUPABASE ON THE CUSTOMER WEBSITE
+async function loadLiveProducts() {
+    const grid = document.getElementById("live-product-grid");
+
+    if (!grid || !window.supabaseClient) return;
+
+    grid.innerHTML = "<p>Loading our latest products...</p>";
+
+    const { data, error } = await window.supabaseClient
+        .from("products")
+        .select("*")
+        .eq("active", true)
+        .order("sort_order", { ascending: true });
+
+    if (error) {
+        console.error("Could not load products:", error.message);
+        grid.innerHTML = "<p>Our latest products could not load. Please try again later.</p>";
+        return;
+    }
+
+    if (!data || data.length === 0) {
+        grid.innerHTML = "<p>New products will appear here soon. ❤️</p>";
+        return;
+    }
+
+    grid.innerHTML = data.map(product => `
+        <article class="product-card">
+            ${product.image_url ? `
+                <img src="${product.image_url}" alt="${product.name}">
+            ` : ""}
+            <div class="product-info">
+                <h3>${product.name}</h3>
+                ${product.flavor ? `<p>Flavor: ${product.flavor}</p>` : ""}
+                <p>${product.description || ""}</p>
+                <strong>₦${Number(product.price).toLocaleString("en-NG")}</strong>
+                <button onclick="addToCart('${String(product.name).replace(/'/g, "\\'")}', ${Number(product.price)})">
+                    Add to Cart
+                </button>
+            </div>
+        </article>
+    `).join("");
+}
+
+document.addEventListener("DOMContentLoaded", loadLiveProducts);
