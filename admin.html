@@ -101,7 +101,11 @@
             </button>
         </form>
 
-        <p id="message"></p>
+        <p id="message"></p><p style="text-align:center; margin-top:15px;">
+    <a href="#" id="forgot-password" style="color:#bd5282;">
+        Forgot Password?
+    </a>
+</p>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -157,7 +161,27 @@
                 message.textContent = error.message;
                 button.disabled = false;
             }
-        });
+        });// FORGOT PASSWORD
+document.getElementById("forgot-password").addEventListener("click", async function(event) {
+    event.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+
+    if (!email) {
+        alert("Please enter your email address first.");
+        return;
+    }
+
+    const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+        redirectTo: "https://adepojuyusuff211-prog.github.io/OLABISI-CAKES-AND-SUPRISES/reset-password.html"
+    });
+
+    if (error) {
+        alert(error.message);
+    } else {
+        alert("Password reset link sent! Please check your email.");
+    }
+});
     </script>
 
 </body>
