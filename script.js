@@ -1,4 +1,4 @@
-
+    
 // ========================================
 // OLABISI CAKES & SURPRISE
 // Shopping Cart, WhatsApp Checkout & Live Products
@@ -40,7 +40,7 @@ function addToCart(name, price) {
 
     updateCart();
 
-    alert(name + " added to your cart!");
+    showBagPopup(name);
 }
 
 // UPDATE SHOPPING CART
@@ -215,3 +215,66 @@ document.addEventListener("DOMContentLoaded", () => {
     updateCart();
     loadLiveProducts();
 });
+function showBagPopup(productName) {
+    const oldPopup = document.getElementById("bag-popup");
+    if (oldPopup) oldPopup.remove();
+
+    const popup = document.createElement("div");
+    popup.id = "bag-popup";
+
+    popup.innerHTML = `
+        <div style="
+            position:fixed;
+            inset:0;
+            background:rgba(0,0,0,0.35);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            z-index:99999;
+            padding:20px;
+        ">
+            <div style="
+                background:#fffafd;
+                border:1px solid #f1d5e5;
+                border-radius:28px;
+                padding:32px 24px;
+                width:100%;
+                max-width:480px;
+                text-align:center;
+                box-shadow:0 15px 45px rgba(0,0,0,0.15);
+            ">
+                <h2 style="color:#ad4b83;">🛍️ Added to your bag!</h2>
+                <p style="color:#8d7885;">Olabisi Cakes & Surprise</p>
+                <hr style="border:0;border-top:1px solid #f1d5e5;margin:24px 0;">
+                <h3>${escapePopupText(productName)}</h3>
+                <p>Your item is waiting in your shopping bag.</p>
+
+                <button onclick="document.getElementById('bag-popup').remove()"
+                    style="width:100%;padding:16px;margin-top:18px;border:1px solid #f1d5e5;border-radius:30px;background:#fbeaf2;color:#a4437b;font-size:16px;">
+                    Continue Shopping
+                </button>
+
+                <button onclick="document.getElementById('bag-popup').remove(); document.getElementById('cart').scrollIntoView({behavior:'smooth'});"
+                    style="width:100%;padding:16px;margin-top:14px;border:0;border-radius:30px;background:#eee;color:#3985e8;font-size:16px;">
+                    Proceed to Checkout →
+                </button>
+
+                <p style="color:#9b8792;margin-top:24px;">
+                    Thank you for choosing Olabisi Cakes & Surprise ❤️
+                </p>
+            </div>
+        </div>
+    `;
+
+    document.body.appendChild(popup);
+}
+
+function escapePopupText(value) {
+    return String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[character]);
+}
